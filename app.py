@@ -2,17 +2,15 @@ import streamlit as st
 import pickle
 import re
 
-# load model & vectorizer
 model = pickle.load(open("naive_bayes_model.pkl", "rb"))
 vectorizer = pickle.load(open("vectorizer.pkl", "rb"))
 
-# preprocessing (simple)
+
 def clean_text(text):
     text = text.lower()
     text = re.sub(r'[^a-zA-Z]', ' ', text)
     return text
 
-# UI
 st.title("🎬 Movie Review Sentiment Analysis")
 
 review = st.text_area("Enter Movie Review:")
